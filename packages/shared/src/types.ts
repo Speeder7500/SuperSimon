@@ -12,3 +12,5 @@ export type TGameState  = {
     input: TColor[];
     round: number
 }
+
+export type TCheckResult = "uncompleted" | "complete" | "error";
