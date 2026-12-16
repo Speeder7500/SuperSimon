@@ -5,8 +5,6 @@
     "exports": {
     },
     "scripts": {
-        "dev": "bun build --outdir dist --target node --watch",
-        "build": "bun build --outdir dist --target node",
         "typecheck": "bun check",
         "test": "bun test",
         "lint": "oxlint"
