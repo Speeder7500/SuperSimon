@@ -5,8 +5,8 @@
     "exports": {
     },
     "scripts": {
-        "dev": "bun build src/product.ts src/price.ts --outdir dist --target node --watch",
-        "build": "bun build src/product.ts src/price.ts --outdir dist --target node",
+        "dev": "bun build --outdir dist --target node --watch",
+        "build": "bun build --outdir dist --target node",
         "typecheck": "bun check",
         "test": "bun test",
         "lint": "oxlint"

@@ -1,6 +1,6 @@
 {
     "name": "monorepo",
-    "private": "true",
+    "private": true,
     "type": "module",
     "workspaces": ["apps/*", "packages/*"],
     "packageManager": "bun@1.4.4",

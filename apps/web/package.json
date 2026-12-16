@@ -1,6 +1,6 @@
 {
     "name": "@monorepo/web",
-    "private": "true",
+    "private": true,
     "type": "module",
     "scripts": {
         "dev": "bun --port 3000 index.html",
