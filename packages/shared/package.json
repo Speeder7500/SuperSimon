@@ -3,8 +3,12 @@
     "private": true,
     "type": "module",
     "exports": {
+        "./types": "./src/types.ts",
+        "./functions": "./src/functions.ts"
     },
     "scripts": {
+        "dev": "bun build --outdir dist --target node --watch",
+        "build": "bun build --outdir dist --target node",
         "typecheck": "bun check",
         "test": "bun test",
         "lint": "oxlint"
