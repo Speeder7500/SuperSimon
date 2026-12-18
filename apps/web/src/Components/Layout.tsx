@@ -9,7 +9,7 @@ export const Layout = (props: any) => {
                         <Link to="/">Home</Link>
                     </li>
                     <li>
-                        <Link to="game">Play</Link>
+                        <Link to="/game">Play</Link>
                     </li>
                 </ul>
             </div>
