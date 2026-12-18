@@ -57,3 +57,8 @@ export const applyInput = (state: IGameState, color: TColor): IGameState => {
             return { ...state, input: inputs, phase: "gameover" };
     }
 }
+
+export const endShowing = (state: IGameState): IGameState => {
+    if (state.phase !== "showing") return state;
+    return {...state, phase: "waiting"}
+}
