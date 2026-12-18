@@ -24,7 +24,7 @@ Un jeu de type **Simon** : le jeu affiche une séquence de couleurs, le joueur d
 4. Si la saisie est correcte et complète, une nouvelle couleur est ajoutée et la manche suivante commence.
 5. Si une couleur est fausse, la partie est terminée.
 
-Couleurs disponibles : `red`, `blue`, `green`, `yellow`.
+Couleurs disponibles : `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink`, `cyan`.
 
 ## Stack technique
 
@@ -158,7 +158,7 @@ Cette section évolue avec le projet. Cocher les cases au fur et à mesure.
 - [x] Affichage de la manche / du score
 - [ ] Sons associés aux couleurs
 - [ ] Meilleur score (sauvegarde locale)
-- [ ] Niveaux de difficulté (vitesse, nombre de couleurs)
+- [x] Niveaux de difficulté (vitesse, nombre de couleurs)
 - [ ] Déploiement
 
 ## Conventions
