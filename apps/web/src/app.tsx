@@ -1,6 +1,10 @@
+import { Game } from "./Game";
+
 export function App() {
-  return (
+  return ( <>
     <main>
+      <Game/>
     </main>
+    </>
   );
 }
