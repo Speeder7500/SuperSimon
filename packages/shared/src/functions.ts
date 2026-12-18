@@ -1,4 +1,4 @@
-import { COLORS, type TCheckResult, type TColor, type TSequence, type IGameState } from "./types";
+import { COLORS, type TCheckResult, type TColor, type TSequence, type IGameState, type TGamedifficulty, COLORS_BY_DIFFICULTY } from "./types";
 
 export const pickColor = (arr: readonly TColor[] = COLORS): TColor => {
     return arr[Math.floor(Math.random() * arr.length)]!;
@@ -10,14 +10,14 @@ export const createSequence = (length: number): TSequence => {
 
     let sequence: TSequence = [];
     for (let i: number = 0; i < length; i++) {
-        sequence.push(pickColor());
+        sequence.push(pickColor(COLORS_BY_DIFFICULTY.easy));
     }
 
     return sequence;
 }
 
-export const addColor = (sequence: TSequence): TSequence => {
-    const newColor: TColor = pickColor();
+export const addColor = (sequence: TSequence, difficulty: TGamedifficulty = "easy"): TSequence => {
+    const newColor: TColor = pickColor(COLORS_BY_DIFFICULTY[difficulty]);
     return [...sequence, newColor]
 }
 
@@ -30,11 +30,11 @@ export const checkUserInput = (sequence: TSequence, input: TColor[]): TCheckResu
 }
 
 export const createInitialState = (): IGameState => {
-    return { phase: "idle", sequence: [], input: [], round: 0 };
+    return { phase: "idle", sequence: [], input: [], round: 0, difficulty: "easy" };
 }
 
 export const startGame = (): IGameState => {
-    return { phase: "showing", sequence: createSequence(1), input: [], round: 1 };
+    return { phase: "showing", sequence: createSequence(1), input: [], round: 1, difficulty: "easy" };
 }
 
 export const applyInput = (state: IGameState, color: TColor): IGameState => {
@@ -47,11 +47,15 @@ export const applyInput = (state: IGameState, color: TColor): IGameState => {
         case "partial":
             return { ...state, input: inputs };
         case "complete":
+            const nextRound = state.round +1;
+            const difficulty = getDifficulty(nextRound);
+
             return {
                 phase: "showing",
-                sequence: addColor(state.sequence),
+                sequence: addColor(state.sequence, state.difficulty),
                 input: [],
-                round: state.round + 1
+                round: nextRound,
+                difficulty: difficulty
             }
         case "wrong":
             return { ...state, input: inputs, phase: "gameover" };
@@ -61,4 +65,11 @@ export const applyInput = (state: IGameState, color: TColor): IGameState => {
 export const endShowing = (state: IGameState): IGameState => {
     if (state.phase !== "showing") return state;
     return {...state, phase: "waiting"}
+}
+
+export const getDifficulty = (round: number): TGamedifficulty => {
+    if (round <= 5) return "easy";
+    if (round <= 10) return "medium";
+    if (round <= 15) return "hard";
+    return "impossible";
 }

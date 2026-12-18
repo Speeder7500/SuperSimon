@@ -163,7 +163,7 @@ Cette section évolue avec le projet. Cocher les cases au fur et à mesure.
 
 ## Conventions
 
-- **Types** préfixés par `T` (alias) ou `I` (interfaces) : `TColor`, `IGameState`.
+- **Types** préfixés par `T` (type) ou `I` (interfaces) : `TColor`, `IGameState`.
 - **Logique métier** dans `packages/shared`, jamais dans l'UI.
 - **Fonctions pures** : toujours renvoyer un nouvel état plutôt que muter l'existant.
 - **Tests** : toute nouvelle règle de jeu s'accompagne d'un test dans `game.test.ts`.
