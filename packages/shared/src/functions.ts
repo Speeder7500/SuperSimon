@@ -1,4 +1,4 @@
-import { COLORS, type TCheckResult, type TColor, type TSequence } from "./types";
+import { COLORS, type TCheckResult, type TColor, type TSequence, type IGameState } from "./types";
 
 export const pickColor = (arr: readonly TColor[] = COLORS): TColor => {
     return arr[Math.floor(Math.random() * arr.length)]!;
@@ -21,7 +21,36 @@ export const addColor = (sequence: TSequence): TSequence => {
 export const checkUserInput = (input: TColor[], sequence: TSequence): TCheckResult => {
     const hasError = input.some((color, i) => color !== sequence[i]);
 
-    if (hasError) return "error";
+    if (hasError) return {status: "wrong"};
 
-    return input.length === sequence.length ? "complete" : "uncompleted";
+    return input.length === sequence.length ? {status: "complete"} : {status: "partial"};
+}
+
+export const createInitialState = () :IGameState => {
+    return {phase: "idle", sequence: [], input: [], round: 0};
+}
+
+export const startGame = (): IGameState => {
+    return {phase: "showing", sequence: createSequence(1), input: [], round: 1};
+}
+
+export const applyInput = (state: IGameState, color: TColor): IGameState => {
+    if (state.phase !== "waiting") return state;
+
+    const inputs = [...state.input, color];
+    const result = checkUserInput(state.sequence, inputs);
+
+    switch (result.status) {
+        case "partial":
+            return {...state, input: inputs};
+        case "complete":
+            return {
+                phase: "showing",
+                sequence: addColor(state.sequence),
+                input: [],
+                round: state.round++
+            }
+        case "wrong":
+            return {...state, input: inputs, phase: "gameover"};
+    }
 }

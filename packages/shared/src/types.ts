@@ -4,13 +4,16 @@ export type TColor = (typeof COLORS)[number];
 
 export type TSequence = TColor[];
 
-export type TGamePhase = "idle" | "showing" | "waiting" | "success";
+export type TGamePhase = "idle" | "showing" | "waiting" | "success" | "gameover";
 
-export type TGameState  = {
+export interface IGameState {
     phase: TGamePhase;
     sequence: TSequence;
     input: TColor[];
     round: number
 }
 
-export type TCheckResult = "uncompleted" | "complete" | "error";
+export type TCheckResult =
+    | { status: "partial" }
+    | { status: "complete" }
+    | { status: "wrong"};
