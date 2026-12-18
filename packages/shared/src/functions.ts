@@ -5,6 +5,9 @@ export const pickColor = (arr: readonly TColor[] = COLORS): TColor => {
 }
 
 export const createSequence = (length: number): TSequence => {
+    if (length < 0)
+        throw new Error("Longueur de séquence invalide");
+
     let sequence: TSequence = [];
     for (let i: number = 0; i < length; i++) {
         sequence.push(pickColor());
@@ -18,20 +21,20 @@ export const addColor = (sequence: TSequence): TSequence => {
     return [...sequence, newColor]
 }
 
-export const checkUserInput = (input: TColor[], sequence: TSequence): TCheckResult => {
+export const checkUserInput = (sequence: TSequence, input: TColor[]): TCheckResult => {
     const hasError = input.some((color, i) => color !== sequence[i]);
 
-    if (hasError) return {status: "wrong"};
+    if (hasError) return { status: "wrong" };
 
-    return input.length === sequence.length ? {status: "complete"} : {status: "partial"};
+    return input.length === sequence.length ? { status: "complete" } : { status: "partial" };
 }
 
-export const createInitialState = () :IGameState => {
-    return {phase: "idle", sequence: [], input: [], round: 0};
+export const createInitialState = (): IGameState => {
+    return { phase: "idle", sequence: [], input: [], round: 0 };
 }
 
 export const startGame = (): IGameState => {
-    return {phase: "showing", sequence: createSequence(1), input: [], round: 1};
+    return { phase: "showing", sequence: createSequence(1), input: [], round: 1 };
 }
 
 export const applyInput = (state: IGameState, color: TColor): IGameState => {
@@ -42,15 +45,15 @@ export const applyInput = (state: IGameState, color: TColor): IGameState => {
 
     switch (result.status) {
         case "partial":
-            return {...state, input: inputs};
+            return { ...state, input: inputs };
         case "complete":
             return {
                 phase: "showing",
                 sequence: addColor(state.sequence),
                 input: [],
-                round: state.round++
+                round: state.round + 1
             }
         case "wrong":
-            return {...state, input: inputs, phase: "gameover"};
+            return { ...state, input: inputs, phase: "gameover" };
     }
 }
