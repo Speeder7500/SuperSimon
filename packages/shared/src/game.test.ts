@@ -69,7 +69,7 @@ describe("checkUserInput", () => {
 
 describe("applyInput", () => {
     const waiting = (): IGameState => ({
-        phase: "waiting", sequence: [A, B], input: [], round: 2,
+        phase: "waiting", sequence: [A, B], input: [], round: 2, difficulty: "easy"
     });
 
     it("ignore les clics hors phase waiting", () => {
@@ -106,7 +106,7 @@ describe("applyInput", () => {
 
 describe("états de départ", () => {
     it("createInitialState", () => {
-        expect(createInitialState()).toEqual({ phase: "idle", sequence: [], input: [], round: 0 });
+        expect(createInitialState()).toEqual({ phase: "idle", sequence: [], input: [], round: 0, difficulty: "easy"});
     });
 
     it("startGame démarre à la manche 1 avec une couleur", () => {
